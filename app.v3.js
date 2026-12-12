@@ -4,24 +4,18 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  // Theme toggle (light / dark)
-  const themeBtn = document.getElementById('theme-toggle');
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
-      const root = document.documentElement;
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const current = root.dataset.theme || (prefersDark ? 'dark' : 'light');
-      const next = current === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = next;
-      try {
-        localStorage.setItem('refmd-landing-theme', next);
-      } catch (_) {}
-    });
+  const mql = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function effectiveTheme() {
+    const t = document.documentElement.dataset.theme;
+    if (t === 'dark' || t === 'light') return t;
+    return mql.matches ? 'dark' : 'light';
   }
 
-  // Bilingual EN / JA copy switcher
+  // Bilingual EN / JA copy
   const translations = {
     ja: {
+      pageTitle: 'RefMD — 耐量子暗号で守られた Markdown ワークスペース',
       skip: '本文へ移動',
       'nav.collaborate': '共同編集',
       'nav.customize': 'プラグイン',
@@ -45,7 +39,7 @@
         '実際の共有画面 — 復号鍵を URL フラグメント内に留めた暗号化共有、権限・パスワード設定、「AI 用に作成」に対応。',
       'gallery.capCommand':
         '実際のコマンドパレット — ノート移動・検索・ワークスペース切替をキーボード操作だけで高速に完結。',
-      'pillars.eyebrow': 'NO TRADE-OFFS',
+      'pillars.eyebrow': '妥協のない設計',
       'pillars.title': '安全性のために、使いやすさを諦めない。',
       'pillars.lead':
         '暗号化対応のノートアプリは「1人で閉じこもる」「拡張できない」「AI とつなげない」ことが当たり前でした。RefMD は耐量子暗号で守りながら、その 3 つをすべて両立します。',
@@ -69,6 +63,15 @@
       'custom.title': '安全なまま、自分のワークフローに合わせて拡張。',
       'custom.lead':
         'ライブプレビュー・ソース・分割表示・閲覧専用・Vim/Neovim 操作を自在に切替。さらに権限分離されたプラグインとカスタムテーマ（デバイス間で暗号化同期）で、思い通りの環境を作れます。',
+      'custom.chip1': 'キャンバス',
+      'custom.chip2': 'データベース (Bases)',
+      'custom.chip3': 'ジャーナル',
+      'custom.chip4': 'スライド',
+      'custom.chip5': 'Mermaid 図表',
+      'custom.chip6': '数式 (LaTeX)',
+      'custom.chip7': 'PDF',
+      'custom.chip8': 'Git 同期',
+      'custom.chip9': 'カスタムテーマ',
       'custom.pluginDocs': 'プラグイン一覧を見る →',
       'custom.themeDocs': 'テーマ機能を見る →',
       'ai.eyebrow': '03 · 安全な AI 連携',
@@ -80,6 +83,16 @@
       'ai.b3': '安全なマージ：人との同時編集も壊さず統合、大きな上書きや削除には確認を要求',
       'ai.docs': 'MCP 連携ガイドを見る →',
       'ai.codeTitle': '許可したワークスペースだけを AI ツールへ接続する例',
+      'ai.copy': 'コピー',
+      'ai.snippet': `# 1. AI ツール専用の制限付きデバイスとしてログイン
+refmd --data-dir ~/.local/share/refmd-mcp \\
+  login --restricted --server https://app.refmd.io
+
+# 2. 許可するワークスペースだけを指定して承認
+refmd device add --restricted --workspace Notes --edit
+
+# 3. AI クライアント向けに内蔵 MCP サーバーを起動
+refmd --data-dir ~/.local/share/refmd-mcp mcp`,
       'security.eyebrow': 'セキュリティ',
       'security.title': '最新の耐量子暗号で、いまも将来も守り抜く。',
       'security.lead':
@@ -97,6 +110,10 @@
       'security.s4Body':
         'Apache-2.0 / MIT のデュアルライセンスで公開。脅威モデルや暗号仕様もドキュメントとして公開しています。',
       'security.specsLabel': 'セキュリティ詳細ドキュメント:',
+      'security.linkThreat': '脅威モデル',
+      'security.linkCrypto': '暗号仕様',
+      'security.linkKeys': '鍵階層',
+      'security.linkDocs': 'ドキュメント一覧 (HexDocs)',
       'download.eyebrow': 'はじめ方',
       'download.title': 'ブラウザでも、デスクトップでも、自社サーバーでも。',
       'download.webTitle': 'Web アプリ',
@@ -105,12 +122,13 @@
       'download.webCta': 'app.refmd.io を開く →',
       'download.desktopTitle': 'デスクトップアプリ & CLI',
       'download.desktopBody':
-        'Linux / macOS / Windows 向けの高速ネイティブアプリ。公式プラグインと自動化・AI 連携用の refmd CLI を同梱。',
+        'Linux / macOS / Windows 向けの高速ネイティブアプリ。公式プラグインと自動化・AI 連携用の <code>refmd</code> CLI を同梱。',
       'download.desktopCta': 'GitHub Releases から取得 →',
       'download.selfhostTitle': 'セルフホスト',
       'download.selfhostBody':
         'Docker コンテナ 1 つと PostgreSQL だけで自社運用が可能。パスキー・OIDC・GitHub ログイン・S3 保存に対応。',
       'download.selfhostCta': 'セルフホスト手順を見る →',
+      'faq.eyebrow': 'よくある質問',
       'faq.title': 'よくある質問',
       'faq.q1': 'RefMD サーバーはノートの内容やタイトルを読めますか？',
       'faq.a1':
@@ -135,13 +153,21 @@
       'legacy.body': '従来の RefMD v1 ワークスペースは legacy.refmd.io で引き続きご利用いただけます。',
       'legacy.cta': 'legacy.refmd.io へ移動 →',
       'footer.tagline': '耐量子エンドツーエンド暗号化対応の Markdown ワークスペース。',
+      'footer.license': 'Apache-2.0 / MIT ライセンス',
       'footer.product': 'プロダクト',
+      'footer.webApp': 'Web アプリ',
+      'footer.desktopCli': 'デスクトップ & CLI',
+      'footer.legacy': '旧バージョン (v1)',
       'footer.docs': 'ドキュメント',
+      'footer.security': 'セキュリティ・脅威モデル',
+      'footer.mcp': 'MCP & AI ガイド',
+      'footer.selfhost': 'セルフホスト',
       'footer.community': 'コミュニティ',
     },
   };
 
   const originals = {};
+  const originalTitle = document.title;
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
     if (key) originals[key] = el.innerHTML;
@@ -170,6 +196,38 @@
     if (!captionEl || !captionMap[currentShot]) return;
     captionEl.textContent = captionMap[currentShot][currentLang] || captionMap[currentShot].en;
   }
+
+  function updateScreenshots() {
+    const theme = effectiveTheme();
+    const lang = currentLang;
+    document.querySelectorAll('img[data-shot-base]').forEach((img) => {
+      const base = img.getAttribute('data-shot-base');
+      if (!base) return;
+      const nextSrc = `/assets/${lang}-${base}-${theme}.png`;
+      if (img.getAttribute('src') !== nextSrc) {
+        img.setAttribute('src', nextSrc);
+      }
+    });
+  }
+
+  // Theme toggle
+  const themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('refmd-landing-theme', next);
+      } catch (_) {}
+      updateScreenshots();
+    });
+  }
+
+  mql.addEventListener('change', () => {
+    if (!document.documentElement.dataset.theme) {
+      updateScreenshots();
+    }
+  });
 
   // Real screenshot tab switcher
   const shotTabs = document.querySelectorAll('[data-shot]');
@@ -204,10 +262,9 @@
       if (!el) return;
       try {
         await navigator.clipboard.writeText(el.innerText.trim());
-        const prev = btn.textContent;
         btn.textContent = currentLang === 'ja' ? 'コピー済み' : 'Copied';
         setTimeout(() => {
-          btn.textContent = prev;
+          btn.textContent = currentLang === 'ja' ? 'コピー' : 'Copy';
         }, 1800);
       } catch (_) {}
     });
@@ -215,37 +272,51 @@
 
   const langBtn = document.getElementById('lang-toggle');
 
-  function applyLang(lang) {
+  function applyLang(lang, persist = true) {
     currentLang = lang;
     document.documentElement.lang = lang;
+    document.title = lang === 'ja' ? translations.ja.pageTitle : originalTitle;
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
       if (!key) return;
       if (lang === 'ja' && translations.ja[key]) {
-        el.innerHTML = translations.ja[key];
+        if (key === 'ai.snippet') {
+          el.textContent = translations.ja[key];
+        } else {
+          el.innerHTML = translations.ja[key];
+        }
       } else if (originals[key]) {
         el.innerHTML = originals[key];
       }
     });
     updateCaption();
+    updateScreenshots();
     if (langBtn) {
       langBtn.textContent = lang === 'ja' ? 'EN' : '日本語';
     }
-    try {
-      localStorage.setItem('refmd-landing-lang', lang);
-    } catch (_) {}
+    if (persist) {
+      try {
+        localStorage.setItem('refmd-landing-lang', lang);
+      } catch (_) {}
+    }
   }
 
+  // Determine initial language (saved preference -> browser locale -> English)
+  let initialLang = 'en';
   try {
-    const savedLang = localStorage.getItem('refmd-landing-lang');
-    if (savedLang === 'ja') {
-      applyLang('ja');
+    const saved = localStorage.getItem('refmd-landing-lang');
+    if (saved === 'ja' || saved === 'en') {
+      initialLang = saved;
+    } else if (navigator.language && navigator.language.toLowerCase().startsWith('ja')) {
+      initialLang = 'ja';
     }
   } catch (_) {}
 
+  applyLang(initialLang, false);
+
   if (langBtn) {
     langBtn.addEventListener('click', () => {
-      applyLang(currentLang === 'en' ? 'ja' : 'en');
+      applyLang(currentLang === 'en' ? 'ja' : 'en', true);
     });
   }
 })();

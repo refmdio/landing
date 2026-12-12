@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.v3.css">
 
   <script>
     (() => {
@@ -84,7 +84,7 @@
         "name": "RefMD",
         "url": "https://refmd.io/",
         "downloadUrl": "https://github.com/refmdio/refmd/releases",
-        "screenshot": "https://refmd.io/assets/refmd-workspace.png",
+        "screenshot": "https://refmd.io/assets/en-workspace-light.png",
         "applicationCategory": "ProductivityApplication",
         "operatingSystem": "Web, Linux, macOS, Windows",
         "description": "Open-source Markdown workspace protected by post-quantum end-to-end encryption — built for real-time team collaboration, customizable plugins and themes, and controlled AI integration.",
@@ -192,7 +192,6 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero -->
     <section id="top" class="hero">
       <div class="container hero-inner">
         <div class="hero-copy">
@@ -216,7 +215,6 @@
           </div>
         </div>
 
-        <!-- Real App Screenshots Showcase -->
         <div class="gallery-wrap">
           <div class="gallery-tabs" role="tablist" aria-label="RefMD screenshots">
             <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="shot-workspace" id="tab-workspace" data-shot="workspace" data-i18n="gallery.tabWorkspace">
@@ -232,13 +230,13 @@
 
           <figure class="shot-frame">
             <div class="shot-panel" id="shot-workspace" role="tabpanel" aria-labelledby="tab-workspace">
-              <img src="/assets/refmd-workspace.png" width="1440" height="900" alt="RefMD workspace showing live Markdown editing, properties, callouts, checklists, wiki-links, and sidebar navigation" fetchpriority="high">
+              <img data-shot-base="workspace" src="/assets/en-workspace-light.png" width="1440" height="900" alt="RefMD default theme workspace showing live Markdown editing, properties, callouts, checklists, and sidebar navigation" fetchpriority="high">
             </div>
             <div class="shot-panel" id="shot-share" role="tabpanel" aria-labelledby="tab-share" hidden>
-              <img src="/assets/refmd-share-ai.png" width="1440" height="900" alt="RefMD encrypted share dialog with client-side key links, role permissions, password protection, and Create for AI button" loading="lazy">
+              <img data-shot-base="share" src="/assets/en-share-light.png" width="1440" height="900" alt="RefMD encrypted share dialog with client-side key links, role permissions, password protection, and Create for AI button" loading="lazy">
             </div>
             <div class="shot-panel" id="shot-command" role="tabpanel" aria-labelledby="tab-command" hidden>
-              <img src="/assets/refmd-command-palette.png" width="1440" height="900" alt="RefMD command palette for fast keyboard-first document switching and workspace search" loading="lazy">
+              <img data-shot-base="command" src="/assets/en-command-light.png" width="1440" height="900" alt="RefMD command palette for fast keyboard-first document switching and workspace search" loading="lazy">
             </div>
           </figure>
           <p class="shot-caption" id="shot-caption" data-i18n="gallery.capWorkspace">
@@ -248,7 +246,6 @@
       </div>
     </section>
 
-    <!-- Core Thesis: 3 Promises -->
     <section class="section">
       <div class="container">
         <div class="section-head">
@@ -285,7 +282,6 @@
       </div>
     </section>
 
-    <!-- Feature 1: Collaborate -->
     <section id="collaborate" class="section section-tinted">
       <div class="container feature-split">
         <div class="feature-copy">
@@ -301,12 +297,11 @@
           </ul>
         </div>
         <figure class="feature-media">
-          <img src="/assets/refmd-share-ai.png" width="1440" height="900" alt="RefMD share dialog showing encrypted share link permissions, password option, and Create for AI" loading="lazy">
+          <img data-shot-base="share" src="/assets/en-share-light.png" width="1440" height="900" alt="RefMD share dialog showing encrypted share link permissions, password option, and Create for AI" loading="lazy">
         </figure>
       </div>
     </section>
 
-    <!-- Feature 2: Customize -->
     <section id="customize" class="section">
       <div class="container feature-split feature-split-reverse">
         <div class="feature-copy">
@@ -316,15 +311,15 @@
             Every team writes differently. RefMD supports Live Preview, plain Markdown, Split View, Read-only, and optional Vim/Neovim editing — plus sandboxed plugins and synced custom themes that never compromise privacy.
           </p>
           <div class="plugin-list" aria-label="Official RefMD plugins">
-            <span class="chip">Canvas</span>
-            <span class="chip">Bases</span>
-            <span class="chip">Journal</span>
-            <span class="chip">Slides</span>
-            <span class="chip">Mermaid</span>
-            <span class="chip">Math (LaTeX)</span>
-            <span class="chip">PDF</span>
-            <span class="chip">Git Sync</span>
-            <span class="chip">Custom Themes</span>
+            <span class="chip" data-i18n="custom.chip1">Canvas</span>
+            <span class="chip" data-i18n="custom.chip2">Bases</span>
+            <span class="chip" data-i18n="custom.chip3">Journal</span>
+            <span class="chip" data-i18n="custom.chip4">Slides</span>
+            <span class="chip" data-i18n="custom.chip5">Mermaid</span>
+            <span class="chip" data-i18n="custom.chip6">Math (LaTeX)</span>
+            <span class="chip" data-i18n="custom.chip7">PDF</span>
+            <span class="chip" data-i18n="custom.chip8">Git Sync</span>
+            <span class="chip" data-i18n="custom.chip9">Custom Themes</span>
           </div>
           <div class="inline-links">
             <a href="https://github.com/refmdio/refmd/blob/main/docs/plugins.md" target="_blank" rel="noreferrer" data-i18n="custom.pluginDocs">Explore Plugins →</a>
@@ -332,12 +327,11 @@
           </div>
         </div>
         <figure class="feature-media">
-          <img src="/assets/refmd-command-palette.png" width="1440" height="900" alt="RefMD editor and command palette showing fast navigation, tags, highlights, and properties" loading="lazy">
+          <img data-shot-base="command" src="/assets/en-command-light.png" width="1440" height="900" alt="RefMD editor and command palette showing fast navigation, tags, highlights, and properties" loading="lazy">
         </figure>
       </div>
     </section>
 
-    <!-- Feature 3: AI Integration -->
     <section id="ai" class="section section-tinted">
       <div class="container feature-split">
         <div class="feature-copy">
@@ -359,9 +353,9 @@
         <div class="code-card">
           <div class="code-card-head">
             <span data-i18n="ai.codeTitle">Connect an AI tool to one approved workspace</span>
-            <button type="button" class="copy-btn" data-copy-target="mcp-snippet">Copy</button>
+            <button type="button" class="copy-btn" data-copy-target="mcp-snippet" data-i18n="ai.copy">Copy</button>
           </div>
-<pre id="mcp-snippet" class="code-view"><code># 1. Sign in as a restricted device for your AI tool
+<pre id="mcp-snippet" class="code-view"><code data-i18n="ai.snippet"># 1. Sign in as a restricted device for your AI tool
 refmd --data-dir ~/.local/share/refmd-mcp \
   login --restricted --server https://app.refmd.io
 
@@ -374,7 +368,6 @@ refmd --data-dir ~/.local/share/refmd-mcp mcp</code></pre>
       </div>
     </section>
 
-    <!-- Security -->
     <section id="security" class="section">
       <div class="container">
         <div class="section-head">
@@ -414,15 +407,14 @@ refmd --data-dir ~/.local/share/refmd-mcp mcp</code></pre>
 
         <div class="doc-links-bar">
           <span class="doc-links-label" data-i18n="security.specsLabel">For security reviewers:</span>
-          <a href="https://github.com/refmdio/refmd/blob/main/docs/security/threat-model.md" target="_blank" rel="noreferrer">Threat Model</a>
-          <a href="https://github.com/refmdio/refmd/blob/main/docs/crypto/algorithms.md" target="_blank" rel="noreferrer">Cryptography</a>
-          <a href="https://github.com/refmdio/refmd/blob/main/docs/crypto/key-hierarchy.md" target="_blank" rel="noreferrer">Key Hierarchy</a>
-          <a href="https://refmd.hexdocs.pm" target="_blank" rel="noreferrer">Full Docs (HexDocs)</a>
+          <a href="https://github.com/refmdio/refmd/blob/main/docs/security/threat-model.md" target="_blank" rel="noreferrer" data-i18n="security.linkThreat">Threat Model</a>
+          <a href="https://github.com/refmdio/refmd/blob/main/docs/crypto/algorithms.md" target="_blank" rel="noreferrer" data-i18n="security.linkCrypto">Cryptography</a>
+          <a href="https://github.com/refmdio/refmd/blob/main/docs/crypto/key-hierarchy.md" target="_blank" rel="noreferrer" data-i18n="security.linkKeys">Key Hierarchy</a>
+          <a href="https://refmd.hexdocs.pm" target="_blank" rel="noreferrer" data-i18n="security.linkDocs">Full Docs (HexDocs)</a>
         </div>
       </div>
     </section>
 
-    <!-- Download & Self-host -->
     <section id="download" class="section section-tinted">
       <div class="container">
         <div class="section-head">
@@ -458,11 +450,10 @@ refmd --data-dir ~/.local/share/refmd-mcp mcp</code></pre>
       </div>
     </section>
 
-    <!-- FAQ -->
     <section id="faq" class="section">
       <div class="container faq-wrap">
         <div class="section-head">
-          <p class="section-eyebrow">FAQ</p>
+          <p class="section-eyebrow" data-i18n="faq.eyebrow">FAQ</p>
           <h2 data-i18n="faq.title">Common questions</h2>
         </div>
 
@@ -501,7 +492,6 @@ refmd --data-dir ~/.local/share/refmd-mcp mcp</code></pre>
       </div>
     </section>
 
-    <!-- Closing CTA & Legacy Notice -->
     <section class="section cta-section">
       <div class="container">
         <div class="cta-box">
@@ -535,22 +525,22 @@ refmd --data-dir ~/.local/share/refmd-mcp mcp</code></pre>
           <span class="brand-name">RefMD</span>
         </a>
         <p class="footer-tagline" data-i18n="footer.tagline">Post-quantum end-to-end encrypted Markdown workspace.</p>
-        <p class="footer-copy">© <span id="year">2026</span> RefMD · Apache-2.0 / MIT License.</p>
+        <p class="footer-copy">© <span id="year">2026</span> RefMD · <span data-i18n="footer.license">Apache-2.0 / MIT License.</span></p>
       </div>
 
       <div class="footer-col">
         <h3 data-i18n="footer.product">Product</h3>
-        <a href="https://app.refmd.io">Web App</a>
-        <a href="https://github.com/refmdio/refmd/releases" target="_blank" rel="noreferrer">Desktop &amp; CLI</a>
-        <a href="https://legacy.refmd.io">Legacy v1</a>
+        <a href="https://app.refmd.io" data-i18n="footer.webApp">Web App</a>
+        <a href="https://github.com/refmdio/refmd/releases" target="_blank" rel="noreferrer" data-i18n="footer.desktopCli">Desktop &amp; CLI</a>
+        <a href="https://legacy.refmd.io" data-i18n="footer.legacy">Legacy v1</a>
       </div>
 
       <div class="footer-col">
         <h3 data-i18n="footer.docs">Documentation</h3>
         <a href="https://refmd.hexdocs.pm" target="_blank" rel="noreferrer">HexDocs</a>
-        <a href="https://github.com/refmdio/refmd/blob/main/docs/security/threat-model.md" target="_blank" rel="noreferrer">Security &amp; Threat Model</a>
-        <a href="https://github.com/refmdio/refmd/blob/main/docs/mcp.md" target="_blank" rel="noreferrer">MCP &amp; AI Guide</a>
-        <a href="https://github.com/refmdio/refmd/blob/main/docs/operations.md" target="_blank" rel="noreferrer">Self-Hosting</a>
+        <a href="https://github.com/refmdio/refmd/blob/main/docs/security/threat-model.md" target="_blank" rel="noreferrer" data-i18n="footer.security">Security &amp; Threat Model</a>
+        <a href="https://github.com/refmdio/refmd/blob/main/docs/mcp.md" target="_blank" rel="noreferrer" data-i18n="footer.mcp">MCP &amp; AI Guide</a>
+        <a href="https://github.com/refmdio/refmd/blob/main/docs/operations.md" target="_blank" rel="noreferrer" data-i18n="footer.selfhost">Self-Hosting</a>
       </div>
 
       <div class="footer-col">
@@ -562,6 +552,6 @@ refmd --data-dir ~/.local/share/refmd-mcp mcp</code></pre>
     </div>
   </footer>
 
-  <script src="/app.js" defer></script>
+  <script src="/app.v3.js" defer></script>
 </body>
 </html>
