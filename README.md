@@ -1,24 +1,17 @@
-# RefMD Landing Page
+# RefMD Landing Page (`refmd.io`)
 
-This directory contains the static assets for the RefMD SaaS introduction page. Serve `index.html` with its accompanying `styles.css` via your web server (e.g. Caddy) before proxying other routes to the authenticated app.
+Static landing page for [RefMD](https://github.com/refmdio/refmd), deployed to Cloudflare Pages at `https://refmd.io`.
 
-Example Caddy snippet:
+## Structure
 
+- `index.html` — Semantic HTML5 landing page with Open Graph, Twitter Card, and JSON-LD structured data (`Organization`, `WebSite`, `SoftwareApplication`, `FAQPage`)
+- `styles.css` — Light/dark design system aligned with RefMD's IBM Plex Sans + monochrome palette
+- `app.js` — Interactive workspace preview switcher, theme/language toggles, and clipboard helpers
+- `assets/` — Brand icons and Open Graph social card (`refmd-social-card.png`)
+- `robots.txt`, `sitemap.xml`, `site.webmanifest`, `_headers` — Search indexing and Cloudflare Pages headers
+
+## Local Preview
+
+```sh
+python3 -m http.server 8080
 ```
-example.com {
-    handle / {
-        root * /path/to/refmd/landing
-        file_server
-    }
-
-    handle /auth* {
-        reverse_proxy 127.0.0.1:3000
-    }
-
-    handle /* {
-        reverse_proxy 127.0.0.1:3000
-    }
-}
-```
-
-Replace `/path/to/refmd/landing` with the absolute path to this directory and adjust upstream addresses for your deployment.
