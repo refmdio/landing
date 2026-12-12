@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RefMD — End-to-End Encrypted, Local-First Markdown Workspace</title>
-  <meta name="description" content="RefMD is an open-source, end-to-end encrypted, local-first Markdown workspace with post-quantum cryptography (ML-KEM-1024, ML-DSA-87, AES-256-GCM) and Loro CRDTs for Web, Desktop, CLI, and MCP.">
-  <meta name="keywords" content="RefMD, encrypted markdown, end-to-end encrypted notes, post-quantum cryptography, local-first workspace, collaborative markdown, Loro CRDT, MCP server, self-hosted wiki, WASM plugins">
+  <title>RefMD — Encrypted Markdown Workspace for Collaboration, Plugins &amp; AI</title>
+  <meta name="description" content="RefMD is an open-source Markdown workspace protected by post-quantum end-to-end encryption — built for real-time team collaboration, custom plugins, and controlled AI integration on Web, Desktop, and CLI.">
+  <meta name="keywords" content="RefMD, encrypted markdown, end-to-end encrypted notes, post-quantum encryption, collaborative markdown, team knowledge base, markdown plugins, MCP AI notes, open-source notes, self-hosted wiki">
   <meta name="author" content="RefMD">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -21,19 +21,19 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ja_JP">
   <meta property="og:url" content="https://refmd.io/">
-  <meta property="og:title" content="RefMD — End-to-End Encrypted, Local-First Markdown Workspace">
-  <meta property="og:description" content="Write together, encrypt everything. Open-source real-time Markdown workspace with NIST post-quantum E2EE, Loro CRDTs, WASM plugins, native Desktop, Web, CLI, and MCP.">
+  <meta property="og:title" content="RefMD — Private by Default. Collaborative, Customizable &amp; AI-Ready.">
+  <meta property="og:description" content="Post-quantum end-to-end encrypted Markdown workspace where teams collaborate in real time, customize with plugins and themes, and connect AI tools only to chosen workspaces.">
   <meta property="og:image" content="https://refmd.io/assets/refmd-social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="RefMD — End-to-end encrypted, local-first Markdown workspace with post-quantum cryptography">
+  <meta property="og:image:alt" content="RefMD — Post-quantum end-to-end encrypted Markdown workspace">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="RefMD — End-to-End Encrypted, Local-First Markdown Workspace">
-  <meta name="twitter:description" content="Open-source real-time collaborative Markdown with post-quantum E2EE (ML-KEM-1024, ML-DSA-87, AES-256-GCM) for Web, Desktop, CLI, and MCP.">
+  <meta name="twitter:title" content="RefMD — Private by Default. Collaborative, Customizable &amp; AI-Ready.">
+  <meta name="twitter:description" content="Post-quantum end-to-end encrypted Markdown workspace for real-time collaboration, custom plugins, and scoped AI integration.">
   <meta name="twitter:image" content="https://refmd.io/assets/refmd-social-card.png">
-  <meta name="twitter:image:alt" content="RefMD — End-to-end encrypted, local-first Markdown workspace">
+  <meta name="twitter:image:alt" content="RefMD — Post-quantum end-to-end encrypted Markdown workspace">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,9 +84,10 @@
         "name": "RefMD",
         "url": "https://refmd.io/",
         "downloadUrl": "https://github.com/refmdio/refmd/releases",
+        "screenshot": "https://refmd.io/assets/refmd-workspace.png",
         "applicationCategory": "ProductivityApplication",
         "operatingSystem": "Web, Linux, macOS, Windows",
-        "description": "End-to-end encrypted, local-first, real-time collaborative Markdown workspace powered by NIST post-quantum cryptography (ML-KEM-1024, ML-DSA-87, AES-256-GCM) and Loro CRDTs.",
+        "description": "Open-source Markdown workspace protected by post-quantum end-to-end encryption — built for real-time team collaboration, customizable plugins and themes, and controlled AI integration.",
         "license": "https://github.com/refmdio/refmd/blob/main/LICENSE-APACHE",
         "offers": {
           "@type": "Offer",
@@ -95,12 +96,12 @@
         },
         "publisher": { "@id": "https://refmd.io/#organization" },
         "featureList": [
-          "Zero-knowledge post-quantum end-to-end encryption (ML-KEM-1024, ML-DSA-87, AES-256-GCM)",
-          "Offline-first real-time collaboration powered by Loro CRDTs and SQLCipher",
-          "WYSIWYG, plain Markdown, split view, read-only, and WASI Neovim editor modes",
-          "Native GPUI Desktop app, Web PWA (WASM + OPFS), CLI, and built-in MCP server",
-          "Capability-gated WebAssembly plugins and portable custom themes",
-          "Single-container self-hosting with Passkey, OIDC, GitHub OAuth2, and Erlang clustering"
+          "Post-quantum end-to-end encryption for content, titles, and folders",
+          "Real-time collaborative editing, inline comments, and offline sync",
+          "Encrypted share links with view, comment, edit, and AI access controls",
+          "Customizable plugins (Canvas, Bases, Journal, Slides, Mermaid, Math, PDF, Git Sync) and custom themes",
+          "Controlled AI integration via Model Context Protocol (MCP) and scoped workspace keys",
+          "Web app, native Desktop apps (Linux, macOS, Windows), CLI, and self-hosting"
         ]
       },
       {
@@ -108,34 +109,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Can the RefMD server read my documents or titles?",
+            "name": "Can the RefMD server read my notes or document titles?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. RefMD encrypts both document contents and metadata on the client using ML-KEM-1024, ML-DSA-87, and AES-256-GCM before anything leaves your device. The server only stores and relays ciphertext."
+              "text": "No. RefMD encrypts document contents, titles, folder structures, and attachments on your device using modern post-quantum end-to-end encryption before anything is sent. The server cannot read your data."
             }
           },
           {
             "@type": "Question",
-            "name": "What happens if I lose all of my devices?",
+            "name": "How can teams collaborate in real time if everything is encrypted?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "During setup, RefMD generates an encrypted recovery key so you can restore access to your workspaces even if every enrolled device is lost. New devices otherwise join through verified device-to-device enrollment."
+              "text": "Workspace encryption keys are shared only among approved workspace members on their own devices. Changes sync in real time and merge automatically even after offline edits, while the server only relays encrypted updates."
             }
           },
           {
             "@type": "Question",
-            "name": "How does the MCP server work with end-to-end encryption?",
+            "name": "Are plugins safe to use in an encrypted workspace?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The built-in refmd mcp stdio server runs locally with the refmd CLI. You explicitly grant decryption keys only for approved workspaces, so AI agents can read and edit approved notes without exposing your private spaces."
+              "text": "Yes. Plugins run in an isolated sandbox with explicit permissions, so you can add views like Canvas, Bases, Slides, Journal, Mermaid diagrams, and Git sync without compromising workspace security."
             }
           },
           {
             "@type": "Question",
-            "name": "Is RefMD free and open-source?",
+            "name": "How does AI integration work without exposing private notes?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. RefMD is open-source and dual-licensed under Apache-2.0 and MIT. You can use the hosted service at app.refmd.io or self-host the single Cosign-signed container image."
+              "text": "You choose exactly which workspaces or documents an AI tool can access—either through a restricted local MCP connection or a dedicated encrypted AI share link. Your other workspaces stay locked and unreadable."
             }
           },
           {
@@ -143,7 +144,7 @@
             "name": "Where can I access my previous RefMD v1 workspace?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Previous RefMD v1 workspaces remain accessible at https://legacy.refmd.io. New end-to-end encrypted workspaces run at https://app.refmd.io."
+              "text": "Previous RefMD v1 workspaces remain available at https://legacy.refmd.io. New end-to-end encrypted workspaces run at https://app.refmd.io."
             }
           }
         ]
@@ -165,10 +166,11 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#collaborate" data-i18n="nav.collaborate">Collaborate</a>
+        <a href="#customize" data-i18n="nav.customize">Plugins</a>
+        <a href="#ai" data-i18n="nav.ai">AI</a>
         <a href="#security" data-i18n="nav.security">Security</a>
-        <a href="#clients" data-i18n="nav.clients">Clients</a>
-        <a href="#self-host" data-i18n="nav.selfhost">Self-Host</a>
+        <a href="#download" data-i18n="nav.download">Download</a>
         <a href="https://refmd.hexdocs.pm" target="_blank" rel="noreferrer" data-i18n="nav.docs">Docs</a>
         <a href="https://github.com/refmdio/refmd" target="_blank" rel="noreferrer">GitHub</a>
       </nav>
@@ -190,465 +192,273 @@
   </header>
 
   <main id="main-content">
+    <!-- Hero -->
     <section id="top" class="hero">
       <div class="container hero-inner">
         <div class="hero-copy">
           <div class="eyebrow">
             <span class="status-dot" aria-hidden="true"></span>
-            <span data-i18n="hero.badge">Open-source · Post-quantum E2EE · Local-first</span>
+            <span data-i18n="hero.badge">Post-quantum end-to-end encrypted · Open-source</span>
           </div>
-          <h1 data-i18n="hero.title">Write together.<br>Encrypt everything.</h1>
+          <h1 data-i18n="hero.title">Private by default.<br>Built to collaborate, extend, and work with AI.</h1>
           <p class="hero-lead" data-i18n="hero.lead">
-            An end-to-end encrypted, local-first Markdown workspace for the web, native desktop, command line, and AI agents — backed by NIST post-quantum cryptography and Loro CRDTs.
+            RefMD is a Markdown workspace protected by modern post-quantum encryption — so even the server cannot read your notes, while you still enjoy real-time team editing, custom plugins, and controlled AI workflows.
           </p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="https://app.refmd.io">
-              <span data-i18n="hero.ctaWeb">Open Web App</span>
+              <span data-i18n="hero.ctaWeb">Start in Browser</span>
               <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                 <path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
             <a class="btn btn-secondary" href="https://github.com/refmdio/refmd/releases" target="_blank" rel="noreferrer" data-i18n="hero.ctaDownload">Download Desktop &amp; CLI</a>
-            <a class="btn btn-ghost" href="https://refmd.hexdocs.pm" target="_blank" rel="noreferrer" data-i18n="hero.ctaDocs">Read Docs</a>
+            <a class="btn btn-ghost" href="https://github.com/refmdio/refmd" target="_blank" rel="noreferrer">GitHub</a>
           </div>
-          <ul class="spec-strip" aria-label="Technical specifications">
-            <li>ML-KEM-1024 &amp; ML-DSA-87</li>
-            <li>AES-256-GCM + SQLCipher</li>
-            <li>Loro CRDT</li>
-            <li>Apache-2.0 / MIT</li>
-          </ul>
         </div>
 
-        <div class="showcase-wrap">
-          <div class="showcase-tabs" role="tablist" aria-label="Workspace preview views">
-            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-editor" id="tab-editor" data-showcase="editor">
-              <span data-i18n="showcase.tabEditor">Workspace Editor</span>
+        <!-- Real App Screenshots Showcase -->
+        <div class="gallery-wrap">
+          <div class="gallery-tabs" role="tablist" aria-label="RefMD screenshots">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="shot-workspace" id="tab-workspace" data-shot="workspace" data-i18n="gallery.tabWorkspace">
+              Markdown Workspace
             </button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-wire" id="tab-wire" data-showcase="wire">
-              <span data-i18n="showcase.tabWire">Zero-Knowledge Wire</span>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="shot-share" id="tab-share" data-shot="share" data-i18n="gallery.tabShare">
+              Encrypted Sharing &amp; AI
             </button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-mcp" id="tab-mcp" data-showcase="mcp">
-              <span data-i18n="showcase.tabMcp">CLI &amp; MCP</span>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="shot-command" id="tab-command" data-shot="command" data-i18n="gallery.tabCommand">
+              Command Palette
             </button>
           </div>
 
-          <div class="window-frame" aria-label="Interactive RefMD workspace preview">
-            <div class="window-chrome">
-              <div class="window-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="window-breadcrumb">
-                <span class="crumb-space">Engineering</span>
-                <span class="crumb-sep">/</span>
-                <span class="crumb-doc">architecture-rfc.md</span>
-              </div>
-              <div class="window-meta">
-                <span class="e2ee-pill" title="End-to-end encrypted with ML-KEM-1024 + AES-256-GCM">
-                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                    <rect x="3.25" y="7" width="9.5" height="6.75" rx="1.5"/>
-                    <path d="M5.5 7V5.25a2.5 2.5 0 0 1 5 0V7"/>
-                  </svg>
-                  <span>E2EE · PQC</span>
-                </span>
-                <div class="presence-group" aria-label="Active collaborators">
-                  <span class="avatar avatar-a" title="Ren">R</span>
-                  <span class="avatar avatar-b" title="Yuki">Y</span>
-                </div>
-              </div>
+          <figure class="shot-frame">
+            <div class="shot-panel" id="shot-workspace" role="tabpanel" aria-labelledby="tab-workspace">
+              <img src="/assets/refmd-workspace.png" width="1440" height="900" alt="RefMD workspace showing live Markdown editing, properties, callouts, checklists, wiki-links, and sidebar navigation" fetchpriority="high">
             </div>
-
-            <!-- Panel 1: Editor -->
-            <div class="window-body is-active" id="panel-editor" role="tabpanel" aria-labelledby="tab-editor">
-              <aside class="wb-sidebar" aria-label="Workspace tree">
-                <div class="wb-sidebar-head">
-                  <span>WORKSPACES</span>
-                  <span class="wb-badge">OPFS</span>
-                </div>
-                <ul class="wb-tree">
-                  <li class="wb-folder">
-                    <span>Design Docs</span>
-                    <ul>
-                      <li class="wb-item is-active">architecture-rfc.md</li>
-                      <li class="wb-item">key-hierarchy.md</li>
-                      <li class="wb-item">sync-protocol.md</li>
-                    </ul>
-                  </li>
-                  <li class="wb-folder">
-                    <span>Runbooks</span>
-                    <ul>
-                      <li class="wb-item">cluster-failover.md</li>
-                      <li class="wb-item">plugin-manifest.md</li>
-                    </ul>
-                  </li>
-                </ul>
-                <div class="wb-sidebar-foot">
-                  <span class="sync-dot" aria-hidden="true"></span>
-                  <span>Loro CRDT · Synced locally</span>
-                </div>
-              </aside>
-
-              <div class="wb-main">
-                <div class="wb-toolbar">
-                  <div class="mode-pills" role="group" aria-label="Editor view mode">
-                    <button type="button" class="mode-pill is-active" data-editor-mode="wysiwyg">WYSIWYG</button>
-                    <button type="button" class="mode-pill" data-editor-mode="markdown">Markdown</button>
-                    <button type="button" class="mode-pill" data-editor-mode="neovim">Neovim</button>
-                  </div>
-                  <span class="wb-toolbar-note">SQLCipher · Local-first</span>
-                </div>
-
-                <div class="wb-canvas" data-mode-view="wysiwyg">
-                  <div class="doc-title">Zero-Knowledge Sync Architecture</div>
-                  <p class="doc-p">
-                    Every document update is merged locally through <span class="doc-code">Loro</span> CRDT snapshots and wrapped with <span class="doc-link">[[key-hierarchy]]</span> before reaching the relay.
-                  </p>
-                  <div class="doc-callout">
-                    <span class="callout-label">Security Invariant</span>
-                    <span>Titles, folder trees, and CRDT deltas are encrypted with <code>AES-256-GCM</code> and signed with <code>ML-DSA-87</code> on-device.</span>
-                  </div>
-                  <div class="doc-line-live">
-                    <span>Presence state and inline review threads replicate over encrypted channels with zero server visibility</span><span class="live-cursor"><span class="live-tag">Yuki</span></span>
-                  </div>
-                  <div class="doc-table-wrap">
-                    <table class="doc-table">
-                      <thead>
-                        <tr><th>Layer</th><th>Primitive</th><th>Verification</th></tr>
-                      </thead>
-                      <tbody>
-                        <tr><td>Key Exchange</td><td><code>ML-KEM-1024</code></td><td>ProVerif</td></tr>
-                        <tr><td>Signatures</td><td><code>ML-DSA-87</code></td><td>ProVerif</td></tr>
-                        <tr><td>Local Store</td><td><code>SQLCipher</code></td><td>Desktop &amp; OPFS</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-
-                <div class="wb-canvas is-hidden" data-mode-view="markdown">
-<pre class="code-view"><code># Zero-Knowledge Sync Architecture
-
-Every document update is merged locally through `Loro` CRDT
-snapshots and wrapped with [[key-hierarchy]] before reaching
-the relay.
-
-&gt; [!IMPORTANT]
-&gt; Titles, folder trees, and CRDT deltas are encrypted with
-&gt; `AES-256-GCM` and signed with `ML-DSA-87` on-device.
-
-| Layer        | Primitive     | Verification   |
-| ------------ | ------------- | -------------- |
-| Key Exchange | `ML-KEM-1024` | ProVerif       |
-| Signatures   | `ML-DSA-87`   | ProVerif       |
-| Local Store  | `SQLCipher`   | Desktop &amp; OPFS |</code></pre>
-                </div>
-
-                <div class="wb-canvas is-hidden" data-mode-view="neovim">
-<pre class="code-view nvim-view"><code> 1  # Zero-Knowledge Sync Architecture
- 2
- 3  Every document update is merged locally through `Loro` CRDT
- 4  snapshots and wrapped with [[key-hierarchy]].
- 5
- 6  &gt; Titles, folder trees, and CRDT deltas are encrypted with
- 7  &gt; `AES-256-GCM` and signed with `ML-DSA-87` on-device.<span class="nvim-caret"> </span>
- 8  ~
- 9  ~</code></pre>
-                  <div class="nvim-status">
-                    <span class="nvim-mode">NORMAL</span>
-                    <span>architecture-rfc.md [WASI Sandbox]</span>
-                    <span class="nvim-pos">7,58 · UTF-8</span>
-                  </div>
-                </div>
-              </div>
+            <div class="shot-panel" id="shot-share" role="tabpanel" aria-labelledby="tab-share" hidden>
+              <img src="/assets/refmd-share-ai.png" width="1440" height="900" alt="RefMD encrypted share dialog with client-side key links, role permissions, password protection, and Create for AI button" loading="lazy">
             </div>
-
-            <!-- Panel 2: Zero-Knowledge Wire -->
-            <div class="window-body" id="panel-wire" role="tabpanel" aria-labelledby="tab-wire" hidden>
-              <div class="wire-grid">
-                <div class="wire-col">
-                  <div class="wire-head">
-                    <span class="wire-pill wire-pill-local">Your Device</span>
-                    <span class="wire-sub">Plaintext in memory · SQLCipher at rest</span>
-                  </div>
-<pre class="code-view"><code>{
-  "workspace": "Engineering",
-  "title": "architecture-rfc.md",
-  "crdt_delta": "LoroUpdate(412 bytes)",
-  "body_preview": "# Zero-Knowledge Sync...",
-  "enrolled_devices": ["laptop-gpui", "web-opfs"]
-}</code></pre>
-                </div>
-                <div class="wire-divider" aria-hidden="true">
-                  <span>ML-KEM-1024</span>
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6">
-                    <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  <span>AES-256-GCM</span>
-                </div>
-                <div class="wire-col">
-                  <div class="wire-head">
-                    <span class="wire-pill wire-pill-server">RefMD Server</span>
-                    <span class="wire-sub">Ciphertext relay only · Zero plaintext</span>
-                  </div>
-<pre class="code-view"><code>{
-  "object_id": "0194f8a2-9c3d-7b1e-a042",
-  "kem_ct": "mlkem1024:9f2a8c...d41e",
-  "aead": "aes-256-gcm",
-  "nonce": "7c04e18b91fa320d114a8e2c",
-  "ciphertext": "4e89a1f02b77c8d30e...f91a",
-  "sig": "mldsa87:3a0c7f...b821"
-}</code></pre>
-                </div>
-              </div>
+            <div class="shot-panel" id="shot-command" role="tabpanel" aria-labelledby="tab-command" hidden>
+              <img src="/assets/refmd-command-palette.png" width="1440" height="900" alt="RefMD command palette for fast keyboard-first document switching and workspace search" loading="lazy">
             </div>
-
-            <!-- Panel 3: CLI & MCP -->
-            <div class="window-body" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp" hidden>
-              <div class="terminal-pane">
-<pre class="code-view terminal-view"><code><span class="t-prompt">$</span> refmd sync --workspace engineering
-<span class="t-muted">✓ Unlocked local SQLCipher store (enrolled device: workstation-linux)
-✓ Merged 3 encrypted CRDT updates in 14ms</span>
-
-<span class="t-prompt">$</span> refmd mcp --grant-workspace engineering
-<span class="t-ok">● MCP stdio server listening · scoped decryption key granted for [engineering]</span>
-<span class="t-muted">  Private workspaces [personal, finance] remain locked &amp; unreadable.</span>
-
-<span class="t-prompt">→</span> <span class="t-accent">tools/call</span> search_documents { "query": "ML-KEM-1024" }
-<span class="t-muted">← 2 matches in engineering: architecture-rfc.md, key-hierarchy.md</span></code></pre>
-              </div>
-            </div>
-          </div>
+          </figure>
+          <p class="shot-caption" id="shot-caption" data-i18n="gallery.capWorkspace">
+            Actual RefMD interface — Live preview, source mode, split view, properties, callouts, and instant offline sync.
+          </p>
         </div>
       </div>
     </section>
 
-    <section id="features" class="section">
+    <!-- Core Thesis: 3 Promises -->
+    <section class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-eyebrow" data-i18n="features.eyebrow">WORKSPACE</p>
-          <h2 data-i18n="features.title">Calm editing, built for offline speed and team scale.</h2>
-          <p class="section-lead" data-i18n="features.lead">
-            Every interaction happens locally first — instant search, instant switches, seamless merges when you reconnect.
+          <p class="section-eyebrow" data-i18n="pillars.eyebrow">NO TRADE-OFFS</p>
+          <h2 data-i18n="pillars.title">End-to-end encryption without locking yourself out of modern workflows.</h2>
+          <p class="section-lead" data-i18n="pillars.lead">
+            Most encrypted note apps force you to work alone in a rigid editor. RefMD keeps everything encrypted with modern post-quantum cryptography while giving you the three things teams actually need.
           </p>
         </div>
 
-        <div class="bento-grid">
-          <article class="bento-card bento-wide">
-            <div class="bento-copy">
-              <span class="card-tag">Loro CRDT · SQLCipher</span>
-              <h3 data-i18n="features.c1Title">Offline-first &amp; real-time collaboration</h3>
-              <p data-i18n="features.c1Body">
-                Edits persist immediately into encrypted SQLite on Desktop and OPFS on Web. Keep writing on a flight; Loro CRDTs reconcile concurrent changes automatically alongside encrypted live presence and inline comments.
-              </p>
-            </div>
-            <div class="bento-visual" aria-hidden="true">
-              <svg viewBox="0 0 420 132" class="diagram-svg">
-                <rect x="8" y="20" width="114" height="92" rx="8" class="svg-surface"/>
-                <text x="22" y="45" class="svg-label">Desktop · GPUI</text>
-                <text x="22" y="64" class="svg-mono">SQLCipher DB</text>
-                <rect x="22" y="78" width="86" height="20" rx="4" class="svg-chip"/>
-                <text x="31" y="92" class="svg-mono-sm">Offline edits</text>
-
-                <rect x="153" y="20" width="114" height="92" rx="8" class="svg-surface-strong"/>
-                <text x="167" y="45" class="svg-label">Relay Server</text>
-                <text x="167" y="64" class="svg-mono">Ciphertext Only</text>
-                <rect x="167" y="78" width="86" height="20" rx="4" class="svg-chip-ok"/>
-                <text x="176" y="92" class="svg-mono-sm">Zero-Knowledge</text>
-
-                <rect x="298" y="20" width="114" height="92" rx="8" class="svg-surface"/>
-                <text x="312" y="45" class="svg-label">Web · WASM</text>
-                <text x="312" y="64" class="svg-mono">OPFS SQLCipher</text>
-                <rect x="312" y="78" width="86" height="20" rx="4" class="svg-chip"/>
-                <text x="321" y="92" class="svg-mono-sm">Live merge</text>
-
-                <path d="M122 56 H153 M267 56 H298" class="svg-line" stroke-dasharray="3 3"/>
-                <path d="M122 76 H153 M267 76 H298" class="svg-line"/>
-              </svg>
-            </div>
-          </article>
-
-          <article class="bento-card">
-            <span class="card-tag">WYSIWYG · Markdown · Neovim</span>
-            <h3 data-i18n="features.c2Title">Four editor modes + WASI Neovim</h3>
-            <p data-i18n="features.c2Body">
-              Move cleanly between WYSIWYG, plain Markdown, split view, read-only, or a sandboxed WASI Neovim buffer — with wiki links (<code>[[Note]]</code>), embeds, tables, LaTeX math, and diagrams.
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-num">01</span>
+            <h3 data-i18n="pillars.p1Title">Encrypted, yet collaborative</h3>
+            <p data-i18n="pillars.p1Body">
+              Write together in real time, review with inline comments, work offline, and send encrypted share links — without the server ever reading your documents.
             </p>
           </article>
-
-          <article class="bento-card">
-            <span class="card-tag">Encrypted Links · Public Pages</span>
-            <h3 data-i18n="features.c3Title">Share privately or publish cleanly</h3>
-            <p data-i18n="features.c3Body">
-              Create encrypted share links whose decryption material stays in the URL fragment, collaborate with role-based workspace permissions, or publish styled public pages when you want to share openly.
+          <article class="pillar-card">
+            <span class="pillar-num">02</span>
+            <h3 data-i18n="pillars.p2Title">Encrypted, yet customizable</h3>
+            <p data-i18n="pillars.p2Body">
+              Shape your workspace with sandboxed plugins and custom themes that sync across devices. Add boards, canvases, diagrams, slides, journals, or Git backups cleanly.
             </p>
           </article>
-
-          <article class="bento-card bento-wide">
-            <div class="bento-copy">
-              <span class="card-tag">WASM Sandbox · .refmd-theme</span>
-              <h3 data-i18n="features.c4Title">Capability-gated WASM plugins &amp; synced themes</h3>
-              <p data-i18n="features.c4Body">
-                Extend RefMD safely with WebAssembly plugins — Git sync, daily journals, boards, diagrams, and custom views — plus portable <code>.refmd-theme</code> packages synced encrypted across all your devices.
-              </p>
-            </div>
-            <div class="plugin-chips" aria-label="Example plugin capabilities">
-              <span class="chip">git-sync.wasm</span>
-              <span class="chip">journal.wasm</span>
-              <span class="chip">mermaid.wasm</span>
-              <span class="chip">kanban.wasm</span>
-              <span class="chip">marp-slides.wasm</span>
-              <span class="chip">custom.refmd-theme</span>
-            </div>
+          <article class="pillar-card">
+            <span class="pillar-num">03</span>
+            <h3 data-i18n="pillars.p3Title">Encrypted, yet AI-ready</h3>
+            <p data-i18n="pillars.p3Body">
+              Connect AI assistants through MCP or dedicated AI share links — granting access strictly to the workspaces or notes you approve while keeping everything else locked.
+            </p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="security" class="section section-tinted">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-eyebrow" data-i18n="security.eyebrow">SECURITY &amp; CRYPTOGRAPHY</p>
-          <h2 data-i18n="security.title">Post-quantum zero-knowledge by design.</h2>
-          <p class="section-lead" data-i18n="security.lead">
-            Encryption is not an add-on tier. Every workspace key stays on your devices, verified by formal ProVerif protocol models.
-          </p>
-        </div>
-
-        <div class="crypto-grid">
-          <article class="spec-card">
-            <span class="spec-mono">ML-KEM-1024 · ML-DSA-87</span>
-            <h3 data-i18n="security.s1Title">NIST Post-Quantum Primitives</h3>
-            <p data-i18n="security.s1Body">
-              Key encapsulation and digital signatures resist both classical and harvest-now-decrypt-later quantum adversaries, paired with AES-256-GCM authenticated encryption.
-            </p>
-          </article>
-          <article class="spec-card">
-            <span class="spec-mono">CONTENT + METADATA</span>
-            <h3 data-i18n="security.s2Title">Zero-Knowledge Server Relay</h3>
-            <p data-i18n="security.s2Body">
-              Document bodies, titles, folder hierarchies, and attachment chunks are encrypted client-side before upload. Even a compromised server only sees opaque ciphertext.
-            </p>
-          </article>
-          <article class="spec-card">
-            <span class="spec-mono">ENROLLMENT · RECOVERY</span>
-            <h3 data-i18n="security.s3Title">Verified Device Enrollment</h3>
-            <p data-i18n="security.s3Body">
-              Add new laptops or browsers via verified device-to-device key transfer. An encrypted recovery key restores access if every enrolled device is lost.
-            </p>
-          </article>
-          <article class="spec-card">
-            <span class="spec-mono">RBAC · PROVERIF</span>
-            <h3 data-i18n="security.s4Title">Auditable Protocol Specs</h3>
-            <p data-i18n="security.s4Body">
-              Role-based per-workspace access control and key rotation are documented openly and continuously checked with ProVerif in CI.
-            </p>
-          </article>
-        </div>
-
-        <div class="doc-links-bar">
-          <span class="doc-links-label" data-i18n="security.specsLabel">Read the security specifications:</span>
-          <a href="https://github.com/refmdio/refmd/blob/main/docs/security/threat-model.md" target="_blank" rel="noreferrer">Threat Model</a>
-          <a href="https://github.com/refmdio/refmd/blob/main/docs/crypto/algorithms.md" target="_blank" rel="noreferrer">Algorithms</a>
-          <a href="https://github.com/refmdio/refmd/blob/main/docs/crypto/key-hierarchy.md" target="_blank" rel="noreferrer">Key Hierarchy</a>
-          <a href="https://github.com/refmdio/refmd/blob/main/docs/crypto/wire-format.md" target="_blank" rel="noreferrer">Wire Format</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="clients" class="section">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-eyebrow" data-i18n="clients.eyebrow">CLIENTS</p>
-          <h2 data-i18n="clients.title">One encrypted workspace across every surface.</h2>
-          <p class="section-lead" data-i18n="clients.lead">
-            Built from a shared Rust core so your web browser, native desktop app, terminal, and AI agents speak the exact same protocol.
-          </p>
-        </div>
-
-        <div class="clients-grid">
-          <article class="client-card">
-            <div class="client-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"/>
-              </svg>
-            </div>
-            <h3>Web App (PWA)</h3>
-            <p class="client-meta">WebAssembly + OPFS · Modern Browsers</p>
-            <p data-i18n="clients.webBody">
-              Runs the full Rust crypto and Loro CRDT engine in-browser with encrypted OPFS storage. Installable as a PWA with zero setup.
-            </p>
-            <a class="card-link" href="https://app.refmd.io" data-i18n="clients.webCta">Open app.refmd.io →</a>
-          </article>
-
-          <article class="client-card">
-            <div class="client-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">
-                <rect x="3" y="4" width="18" height="12" rx="2"/>
-                <path d="M8 20h8M12 16v4" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h3>Native Desktop</h3>
-            <p class="client-meta">GPUI · Linux, macOS, Windows</p>
-            <p data-i18n="clients.desktopBody">
-              GPU-accelerated native client with bundled official WASM plugins and the <code>refmd</code> CLI. Fast startup and low memory footprint.
-            </p>
-            <a class="card-link" href="https://github.com/refmdio/refmd/releases" target="_blank" rel="noreferrer" data-i18n="clients.desktopCta">Download Releases →</a>
-          </article>
-
-          <article class="client-card">
-            <div class="client-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">
-                <rect x="3" y="4" width="18" height="16" rx="2"/>
-                <path d="m7.5 9.5 3 2.5-3 2.5M12.5 14.5h4" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3>CLI &amp; MCP Server</h3>
-            <p class="client-meta">refmd CLI · refmd mcp (stdio)</p>
-            <p data-i18n="clients.cliBody">
-              Automate docs from the shell or connect AI agents via Model Context Protocol, granting decryption keys strictly for approved workspaces.
-            </p>
-            <a class="card-link" href="https://github.com/refmdio/refmd/blob/main/docs/mcp.md" target="_blank" rel="noreferrer" data-i18n="clients.cliCta">Explore CLI &amp; MCP →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="self-host" class="section section-tinted">
-      <div class="container selfhost-grid">
-        <div class="selfhost-copy">
-          <p class="section-eyebrow" data-i18n="selfhost.eyebrow">SELF-HOSTING</p>
-          <h2 data-i18n="selfhost.title">Deploy your own zero-knowledge server in minutes.</h2>
-          <p class="section-lead" data-i18n="selfhost.lead">
-            RefMD ships as a single Cosign-signed container image on GHCR for <code>linux/amd64</code> and <code>linux/arm64</code> — backed by PostgreSQL.
+    <!-- Feature 1: Collaborate -->
+    <section id="collaborate" class="section section-tinted">
+      <div class="container feature-split">
+        <div class="feature-copy">
+          <p class="section-eyebrow" data-i18n="collab.eyebrow">01 · PRIVATE COLLABORATION</p>
+          <h2 data-i18n="collab.title">Private by design, effortless with a team.</h2>
+          <p class="section-lead" data-i18n="collab.lead">
+            Invite teammates to shared workspaces with role-based permissions, see live edits and comments together, and keep writing smoothly even offline — changes merge automatically when you reconnect.
           </p>
           <ul class="check-list">
-            <li data-i18n="selfhost.p1">Passkey (WebAuthn), OIDC, GitHub OAuth2, email code, and password auth</li>
-            <li data-i18n="selfhost.p2">Optional multi-node Erlang clustering via DNS or PostgreSQL discovery</li>
-            <li data-i18n="selfhost.p3">S3-compatible object storage for encrypted attachment chunks</li>
+            <li data-i18n="collab.b1">Real-time co-editing, live presence, and inline comment threads</li>
+            <li data-i18n="collab.b2">Encrypted share links with view, comment, or edit permissions, expiration, and optional passwords</li>
+            <li data-i18n="collab.b3">One-click public page publishing when you want to share openly</li>
           </ul>
-          <div class="selfhost-links">
-            <a class="btn btn-secondary" href="https://github.com/refmdio/refmd/blob/main/docs/operations.md" target="_blank" rel="noreferrer" data-i18n="selfhost.opsBtn">Operations Guide</a>
-            <a class="btn btn-ghost" href="https://github.com/refmdio/refmd/blob/main/deploy/compose.yaml" target="_blank" rel="noreferrer">deploy/compose.yaml</a>
+        </div>
+        <figure class="feature-media">
+          <img src="/assets/refmd-share-ai.png" width="1440" height="900" alt="RefMD share dialog showing encrypted share link permissions, password option, and Create for AI" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Feature 2: Customize -->
+    <section id="customize" class="section">
+      <div class="container feature-split feature-split-reverse">
+        <div class="feature-copy">
+          <p class="section-eyebrow" data-i18n="custom.eyebrow">02 · PLUGINS &amp; THEMES</p>
+          <h2 data-i18n="custom.title">Safe to extend, tailored to how you think.</h2>
+          <p class="section-lead" data-i18n="custom.lead">
+            Every team writes differently. RefMD supports Live Preview, plain Markdown, Split View, Read-only, and optional Vim/Neovim editing — plus sandboxed plugins and synced custom themes that never compromise privacy.
+          </p>
+          <div class="plugin-list" aria-label="Official RefMD plugins">
+            <span class="chip">Canvas</span>
+            <span class="chip">Bases</span>
+            <span class="chip">Journal</span>
+            <span class="chip">Slides</span>
+            <span class="chip">Mermaid</span>
+            <span class="chip">Math (LaTeX)</span>
+            <span class="chip">PDF</span>
+            <span class="chip">Git Sync</span>
+            <span class="chip">Custom Themes</span>
+          </div>
+          <div class="inline-links">
+            <a href="https://github.com/refmdio/refmd/blob/main/docs/plugins.md" target="_blank" rel="noreferrer" data-i18n="custom.pluginDocs">Explore Plugins →</a>
+            <a href="https://github.com/refmdio/refmd/blob/main/docs/themes.md" target="_blank" rel="noreferrer" data-i18n="custom.themeDocs">Explore Themes →</a>
+          </div>
+        </div>
+        <figure class="feature-media">
+          <img src="/assets/refmd-command-palette.png" width="1440" height="900" alt="RefMD editor and command palette showing fast navigation, tags, highlights, and properties" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Feature 3: AI Integration -->
+    <section id="ai" class="section section-tinted">
+      <div class="container feature-split">
+        <div class="feature-copy">
+          <p class="section-eyebrow" data-i18n="ai.eyebrow">03 · SAFE AI INTEGRATION</p>
+          <h2 data-i18n="ai.title">Bring AI into your notes — only where you allow it.</h2>
+          <p class="section-lead" data-i18n="ai.lead">
+            Don't hand your entire knowledge base to a third-party cloud just to use AI. RefMD lets you grant an AI assistant access to specific workspaces via the built-in MCP server, or share a single document with an encrypted AI link.
+          </p>
+          <ul class="check-list">
+            <li data-i18n="ai.b1">Scoped access: approve only the workspaces an AI tool is allowed to read or edit</li>
+            <li data-i18n="ai.b2">Local decryption: AI tools connect to your own device, never exposing plaintext to RefMD servers</li>
+            <li data-i18n="ai.b3">Safe edits: concurrent AI edits merge cleanly, and destructive actions require your confirmation</li>
+          </ul>
+          <div class="inline-links">
+            <a href="https://github.com/refmdio/refmd/blob/main/docs/mcp.md" target="_blank" rel="noreferrer" data-i18n="ai.docs">Read the MCP Guide →</a>
           </div>
         </div>
 
         <div class="code-card">
           <div class="code-card-head">
-            <span>Quickstart · Docker Compose</span>
-            <button type="button" class="copy-btn" id="copy-compose" data-copy-target="compose-snippet">Copy</button>
+            <span data-i18n="ai.codeTitle">Connect an AI tool to one approved workspace</span>
+            <button type="button" class="copy-btn" data-copy-target="mcp-snippet">Copy</button>
           </div>
-<pre id="compose-snippet" class="code-view"><code>cp deploy/refmd.env.example deploy/refmd.env
+<pre id="mcp-snippet" class="code-view"><code># 1. Sign in as a restricted device for your AI tool
+refmd --data-dir ~/.local/share/refmd-mcp \
+  login --restricted --server https://app.refmd.io
 
-# Generate OAuth signing JWK
-docker run --rm ghcr.io/refmdio/refmd:latest \
-  /app/bin/refmd eval 'Refmd.Release.gen_oauth_key()'
+# 2. Approve access only for chosen workspaces
+refmd device add --restricted --workspace Notes --edit
 
-# Start RefMD + PostgreSQL
-POSTGRES_PASSWORD="&lt;strong-password&gt;" \
-  docker compose -f deploy/compose.yaml up -d</code></pre>
+# 3. Run the built-in MCP server for your AI client
+refmd --data-dir ~/.local/share/refmd-mcp mcp</code></pre>
         </div>
       </div>
     </section>
 
+    <!-- Security -->
+    <section id="security" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow" data-i18n="security.eyebrow">SECURITY</p>
+          <h2 data-i18n="security.title">Protected with modern post-quantum encryption.</h2>
+          <p class="section-lead" data-i18n="security.lead">
+            Your notes are encrypted on your device before anything leaves it — protecting both today's privacy and long-term confidentiality.
+          </p>
+        </div>
+
+        <div class="security-grid">
+          <article class="info-card">
+            <h3 data-i18n="security.s1Title">Content &amp; titles stay private</h3>
+            <p data-i18n="security.s1Body">
+              Document bodies, titles, folder structures, and attachments are all encrypted client-side. The server only stores and relays encrypted data it cannot read.
+            </p>
+          </article>
+          <article class="info-card">
+            <h3 data-i18n="security.s2Title">Ready for the post-quantum era</h3>
+            <p data-i18n="security.s2Body">
+              Built on NIST-standardized post-quantum cryptography (ML-KEM-1024, ML-DSA-87) alongside AES-256-GCM to defend against future decryption threats.
+            </p>
+          </article>
+          <article class="info-card">
+            <h3 data-i18n="security.s3Title">Verified devices &amp; recovery key</h3>
+            <p data-i18n="security.s3Body">
+              Approve new laptops or browsers with emoji verification, and restore your workspaces safely with an encrypted recovery key if you ever lose all devices.
+            </p>
+          </article>
+          <article class="info-card">
+            <h3 data-i18n="security.s4Title">Open-source &amp; auditable</h3>
+            <p data-i18n="security.s4Body">
+              Everything is dual-licensed under Apache-2.0 and MIT, with public threat models and cryptographic documentation anyone can inspect.
+            </p>
+          </article>
+        </div>
+
+        <div class="doc-links-bar">
+          <span class="doc-links-label" data-i18n="security.specsLabel">For security reviewers:</span>
+          <a href="https://github.com/refmdio/refmd/blob/main/docs/security/threat-model.md" target="_blank" rel="noreferrer">Threat Model</a>
+          <a href="https://github.com/refmdio/refmd/blob/main/docs/crypto/algorithms.md" target="_blank" rel="noreferrer">Cryptography</a>
+          <a href="https://github.com/refmdio/refmd/blob/main/docs/crypto/key-hierarchy.md" target="_blank" rel="noreferrer">Key Hierarchy</a>
+          <a href="https://refmd.hexdocs.pm" target="_blank" rel="noreferrer">Full Docs (HexDocs)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download & Self-host -->
+    <section id="download" class="section section-tinted">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow" data-i18n="download.eyebrow">GET STARTED</p>
+          <h2 data-i18n="download.title">Use it in the browser, on desktop, or on your own server.</h2>
+        </div>
+
+        <div class="clients-grid">
+          <article class="client-card">
+            <h3 data-i18n="download.webTitle">Web App</h3>
+            <p data-i18n="download.webBody">
+              Start immediately in any modern browser with offline support and zero installation. Works as an installable web app on desktop and mobile.
+            </p>
+            <a class="card-link" href="https://app.refmd.io" data-i18n="download.webCta">Open app.refmd.io →</a>
+          </article>
+
+          <article class="client-card">
+            <h3 data-i18n="download.desktopTitle">Desktop App &amp; CLI</h3>
+            <p data-i18n="download.desktopBody">
+              Fast native desktop application for Linux, macOS, and Windows — bundled with official plugins and the <code>refmd</code> CLI for scripting and MCP.
+            </p>
+            <a class="card-link" href="https://github.com/refmdio/refmd/releases" target="_blank" rel="noreferrer" data-i18n="download.desktopCta">Download Releases →</a>
+          </article>
+
+          <article class="client-card">
+            <h3 data-i18n="download.selfhostTitle">Self-Host</h3>
+            <p data-i18n="download.selfhostBody">
+              Run your own encrypted relay with a single Docker container and PostgreSQL. Supports Passkeys, OIDC, GitHub OAuth, email codes, and S3 storage.
+            </p>
+            <a class="card-link" href="https://github.com/refmdio/refmd/blob/main/docs/operations.md" target="_blank" rel="noreferrer" data-i18n="download.selfhostCta">Self-Hosting Guide →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
     <section id="faq" class="section">
       <div class="container faq-wrap">
         <div class="section-head">
@@ -658,46 +468,47 @@ POSTGRES_PASSWORD="&lt;strong-password&gt;" \
 
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary data-i18n="faq.q1">Can the RefMD server read my documents or titles?</summary>
+            <summary data-i18n="faq.q1">Can the RefMD server read my notes or document titles?</summary>
             <p data-i18n="faq.a1">
-              No. Both document content and metadata (titles, folder trees, attachments) are encrypted on your device using ML-KEM-1024, ML-DSA-87, and AES-256-GCM before transmission. The server only stores and relays ciphertext.
+              No. Document contents, titles, folder structures, and attachments are encrypted on your device using post-quantum end-to-end encryption before anything is sent. The server only stores and relays encrypted data.
             </p>
           </details>
           <details class="faq-item">
-            <summary data-i18n="faq.q2">What happens if I lose all of my devices?</summary>
+            <summary data-i18n="faq.q2">How can teams collaborate in real time if everything is encrypted?</summary>
             <p data-i18n="faq.a2">
-              RefMD creates an encrypted recovery key during account setup so you can restore your workspace keys even if every enrolled device is lost. Adding a new device otherwise uses verified device-to-device enrollment.
+              Workspace keys are shared only among approved members on their devices. Edits sync in real time and merge automatically even after offline work, while the server only sees encrypted updates.
             </p>
           </details>
           <details class="faq-item">
-            <summary data-i18n="faq.q3">How does the MCP server work with end-to-end encryption?</summary>
+            <summary data-i18n="faq.q3">Are plugins safe to use in an encrypted workspace?</summary>
             <p data-i18n="faq.a3">
-              <code>refmd mcp</code> runs locally as a stdio server via the <code>refmd</code> CLI. You choose exactly which workspaces receive decryption keys for the agent, keeping your other encrypted workspaces completely isolated.
+              Yes. Plugins run in an isolated sandbox with explicit permissions, letting you add Canvas, Bases, Slides, Journal, Mermaid diagrams, Math, and Git sync safely.
             </p>
           </details>
           <details class="faq-item">
-            <summary data-i18n="faq.q4">Is RefMD free and open-source?</summary>
+            <summary data-i18n="faq.q4">How does AI integration work without exposing private notes?</summary>
             <p data-i18n="faq.a4">
-              Yes. RefMD is dual-licensed under Apache-2.0 and MIT. You can use the hosted workspace at <a href="https://app.refmd.io">app.refmd.io</a> or self-host the official GHCR container image on your own infrastructure.
+              You choose exactly which workspaces or documents an AI tool can access—via a restricted local MCP connection or a dedicated encrypted AI share link. All other workspaces remain locked.
             </p>
           </details>
           <details class="faq-item">
-            <summary data-i18n="faq.q5">Where did my RefMD v1 workspace go?</summary>
+            <summary data-i18n="faq.q5">Where did my previous RefMD v1 workspace go?</summary>
             <p data-i18n="faq.a5">
-              Previous RefMD v1 workspaces remain accessible at <a href="https://legacy.refmd.io">legacy.refmd.io</a>. New end-to-end encrypted RefMD v2 workspaces live at <a href="https://app.refmd.io">app.refmd.io</a>.
+              Previous RefMD v1 workspaces remain accessible at <a href="https://legacy.refmd.io">legacy.refmd.io</a>. New end-to-end encrypted workspaces run at <a href="https://app.refmd.io">app.refmd.io</a>.
             </p>
           </details>
         </div>
       </div>
     </section>
 
+    <!-- Closing CTA & Legacy Notice -->
     <section class="section cta-section">
       <div class="container">
         <div class="cta-box">
-          <h2 data-i18n="cta.title">Start writing in your encrypted workspace.</h2>
-          <p data-i18n="cta.lead">Open the web app in seconds, download the native desktop client, or self-host on your own servers.</p>
+          <h2 data-i18n="cta.title">Own your knowledge. Share it safely.</h2>
+          <p data-i18n="cta.lead">Try RefMD free in your browser, download the desktop app, or self-host on your own infrastructure.</p>
           <div class="cta-actions">
-            <a class="btn btn-primary" href="https://app.refmd.io" data-i18n="cta.openWeb">Open Web App</a>
+            <a class="btn btn-primary" href="https://app.refmd.io" data-i18n="cta.openWeb">Start in Browser</a>
             <a class="btn btn-secondary" href="https://github.com/refmdio/refmd/releases" target="_blank" rel="noreferrer" data-i18n="cta.download">Download Desktop &amp; CLI</a>
             <a class="btn btn-ghost" href="https://github.com/refmdio/refmd" target="_blank" rel="noreferrer">GitHub</a>
           </div>
@@ -723,8 +534,8 @@ POSTGRES_PASSWORD="&lt;strong-password&gt;" \
           </svg>
           <span class="brand-name">RefMD</span>
         </a>
-        <p class="footer-tagline" data-i18n="footer.tagline">End-to-end encrypted, local-first Markdown workspace.</p>
-        <p class="footer-copy">© <span id="year">2026</span> RefMD · Dual-licensed under Apache-2.0 / MIT.</p>
+        <p class="footer-tagline" data-i18n="footer.tagline">Post-quantum end-to-end encrypted Markdown workspace.</p>
+        <p class="footer-copy">© <span id="year">2026</span> RefMD · Apache-2.0 / MIT License.</p>
       </div>
 
       <div class="footer-col">
@@ -737,9 +548,9 @@ POSTGRES_PASSWORD="&lt;strong-password&gt;" \
       <div class="footer-col">
         <h3 data-i18n="footer.docs">Documentation</h3>
         <a href="https://refmd.hexdocs.pm" target="_blank" rel="noreferrer">HexDocs</a>
-        <a href="https://github.com/refmdio/refmd/blob/main/docs/security/threat-model.md" target="_blank" rel="noreferrer">Threat Model</a>
+        <a href="https://github.com/refmdio/refmd/blob/main/docs/security/threat-model.md" target="_blank" rel="noreferrer">Security &amp; Threat Model</a>
+        <a href="https://github.com/refmdio/refmd/blob/main/docs/mcp.md" target="_blank" rel="noreferrer">MCP &amp; AI Guide</a>
         <a href="https://github.com/refmdio/refmd/blob/main/docs/operations.md" target="_blank" rel="noreferrer">Self-Hosting</a>
-        <a href="https://github.com/refmdio/refmd/blob/main/docs/plugins.md" target="_blank" rel="noreferrer">Plugins &amp; Themes</a>
       </div>
 
       <div class="footer-col">

@@ -19,158 +19,122 @@
     });
   }
 
-  // Showcase tab switcher (Editor / Wire / MCP)
-  const showcaseTabs = document.querySelectorAll('[data-showcase]');
-  const showcasePanels = {
-    editor: document.getElementById('panel-editor'),
-    wire: document.getElementById('panel-wire'),
-    mcp: document.getElementById('panel-mcp'),
-  };
-
-  showcaseTabs.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.getAttribute('data-showcase');
-      showcaseTabs.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
-      Object.entries(showcasePanels).forEach(([key, panel]) => {
-        if (!panel) return;
-        panel.hidden = key !== target;
-      });
-    });
-  });
-
-  // Editor sub-mode switcher (WYSIWYG / Markdown / Neovim)
-  const modeButtons = document.querySelectorAll('[data-editor-mode]');
-  const modeViews = document.querySelectorAll('[data-mode-view]');
-  modeButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const mode = btn.getAttribute('data-editor-mode');
-      modeButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
-      modeViews.forEach((view) => {
-        view.classList.toggle('is-hidden', view.getAttribute('data-mode-view') !== mode);
-      });
-    });
-  });
-
-  // Copy button for Docker Compose snippet
-  const copyBtn = document.getElementById('copy-compose');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      const targetId = copyBtn.getAttribute('data-copy-target');
-      const el = targetId ? document.getElementById(targetId) : null;
-      if (!el) return;
-      try {
-        await navigator.clipboard.writeText(el.innerText.trim());
-        const prev = copyBtn.textContent;
-        copyBtn.textContent = currentLang === 'ja' ? 'コピー済み' : 'Copied';
-        setTimeout(() => {
-          copyBtn.textContent = prev;
-        }, 1800);
-      } catch (_) {}
-    });
-  }
-
   // Bilingual EN / JA copy switcher
   const translations = {
     ja: {
       skip: '本文へ移動',
-      'nav.features': '機能',
+      'nav.collaborate': '共同編集',
+      'nav.customize': 'プラグイン',
+      'nav.ai': 'AI 連携',
       'nav.security': 'セキュリティ',
-      'nav.clients': 'クライアント',
-      'nav.selfhost': 'セルフホスト',
+      'nav.download': 'ダウンロード',
       'nav.docs': 'ドキュメント',
       'nav.openApp': 'アプリを開く',
-      'hero.badge': 'オープンソース · 耐量子 E2EE · ローカルファースト',
-      'hero.title': '共に書き、<br>すべてを暗号化する。',
+      'hero.badge': '最新の耐量子エンドツーエンド暗号化 · オープンソース',
+      'hero.title': '暗号化で守りながら、<br>共同編集も、拡張も、AI 連携も。',
       'hero.lead':
-        'NIST 耐量子暗号（ML-KEM-1024 / ML-DSA-87 / AES-256-GCM）と Loro CRDT を採用した、エンドツーエンド暗号化・ローカルファーストの Markdown ワークスペース。Web・デスクトップ・CLI・MCP に対応。',
-      'hero.ctaWeb': 'Web アプリを開く',
+        'RefMD は、最新の耐量子暗号でサーバーにすら中身を読まれない Markdown ワークスペースです。それでいて、チームでのリアルタイム共同編集、プラグインによる自由なカスタマイズ、安全な AI 連携まで妥協なく使えます。',
+      'hero.ctaWeb': 'ブラウザで始める',
       'hero.ctaDownload': 'デスクトップ & CLI をダウンロード',
-      'hero.ctaDocs': 'ドキュメント',
-      'showcase.tabEditor': 'ワークスペース編集',
-      'showcase.tabWire': 'ゼロ知識通信の仕組み',
-      'showcase.tabMcp': 'CLI & MCP 連携',
-      'features.eyebrow': 'ワークスペース',
-      'features.title': 'オフラインの軽快さと、チームの協調編集を両立。',
-      'features.lead':
-        'すべての操作はローカル優先。検索も切り替えも即座に動作し、再接続時に自動でマージされます。',
-      'features.c1Title': 'オフラインファースト & リアルタイム協調編集',
-      'features.c1Body':
-        '編集は Desktop の SQLCipher と Web の OPFS へ即座に暗号化保存。オフライン編集も再接続時に Loro CRDT が自動マージし、暗号化されたプレゼンス表示やインラインコメントにも対応します。',
-      'features.c2Title': '4 つの編集モード + WASI Neovim',
-      'features.c2Body':
-        'WYSIWYG・プレーン Markdown・スプリット・閲覧専用に加え、WASI サンドボックス化された Neovim モードをシームレスに切替。Wiki リンク（[[Note]]）・数式・図表も標準サポート。',
-      'features.c3Title': '暗号化共有リンク & 公開ページ',
-      'features.c3Body':
-        '復号鍵を URL フラグメント内に留めた暗号化共有リンクやワークスペース単位のロール権限管理、カスタムテーマ付きの公開ページ配信に対応。',
-      'features.c4Title': 'WASM プラグイン & 同期テーマ',
-      'features.c4Body':
-        '権限分離された WebAssembly プラグイン（Git 同期・ジャーナル・カンバン・Mermaid・スライド等）と、デバイス間で暗号化同期される .refmd-theme パッケージで安全に拡張できます。',
-      'security.eyebrow': 'セキュリティ & 暗号設計',
-      'security.title': '設計段階からの耐量子ゼロ知識アーキテクチャ。',
+      'gallery.tabWorkspace': 'Markdown 編集',
+      'gallery.tabShare': '暗号化共有 & AI',
+      'gallery.tabCommand': 'クイック検索',
+      'gallery.capWorkspace':
+        '実際の RefMD 画面 — ライブプレビュー・ソース・分割表示、プロパティ、コールアウト、オフライン同期に対応。',
+      'gallery.capShare':
+        '実際の共有画面 — 復号鍵を URL フラグメント内に留めた暗号化共有、権限・パスワード設定、「AI 用に作成」に対応。',
+      'gallery.capCommand':
+        '実際のコマンドパレット — ノート移動・検索・ワークスペース切替をキーボード操作だけで高速に完結。',
+      'pillars.eyebrow': 'NO TRADE-OFFS',
+      'pillars.title': '安全性のために、使いやすさを諦めない。',
+      'pillars.lead':
+        '暗号化対応のノートアプリは「1人で閉じこもる」「拡張できない」「AI とつなげない」ことが当たり前でした。RefMD は耐量子暗号で守りながら、その 3 つをすべて両立します。',
+      'pillars.p1Title': '安全だけど、チームで共同編集できる',
+      'pillars.p1Body':
+        '本文もタイトルも暗号化したまま、チームでリアルタイム同時編集・インラインコメント・オフライン作業・暗号化リンク共有ができます。',
+      'pillars.p2Title': '安全だけど、プラグインで自由に拡張できる',
+      'pillars.p2Body':
+        '隔離された安全なプラグイン機構と同期テーマで、キャンバス・データベース・スライド・ジャーナル・図表・Git 連携まで自分好みに構築できます。',
+      'pillars.p3Title': '安全だけど、AI と安心して連携できる',
+      'pillars.p3Body':
+        'MCP や専用の AI 共有リンクで、許可したワークスペースやノートだけを AI に接続。プライベートな領域は鍵をかけたまま守れます。',
+      'collab.eyebrow': '01 · 安全な共同編集',
+      'collab.title': '中身は守ったまま、チームと自然に共同編集。',
+      'collab.lead':
+        'ロール権限つきの共有ワークスペースで複数人が同時に編集。オフラインで書いた内容も再接続時に自動で統合され、コメントや暗号化リンクでのレビューもスムーズです。',
+      'collab.b1': 'リアルタイム共同編集、カーソル表示、インラインコメント',
+      'collab.b2': '閲覧 / コメント / 編集権限・有効期限・パスワード付きの暗号化共有リンク',
+      'collab.b3': 'オープンに公開したいページはワンクリックで Web 公開も可能',
+      'custom.eyebrow': '02 · プラグイン & テーマ',
+      'custom.title': '安全なまま、自分のワークフローに合わせて拡張。',
+      'custom.lead':
+        'ライブプレビュー・ソース・分割表示・閲覧専用・Vim/Neovim 操作を自在に切替。さらに権限分離されたプラグインとカスタムテーマ（デバイス間で暗号化同期）で、思い通りの環境を作れます。',
+      'custom.pluginDocs': 'プラグイン一覧を見る →',
+      'custom.themeDocs': 'テーマ機能を見る →',
+      'ai.eyebrow': '03 · 安全な AI 連携',
+      'ai.title': '渡したいノートだけを、安全に AI へつなぐ。',
+      'ai.lead':
+        'AI を使うために大切なメモ全体をクラウドへ預ける必要はありません。標準搭載の MCP サーバーや AI 用共有リンクで、許可したワークスペースや文書だけを安全に連携できます。',
+      'ai.b1': 'スコープ制御：AI に閲覧・編集を許可するワークスペースを明示的に限定',
+      'ai.b2': '端末側で復号：AI ツールは手元の端末で接続し、RefMD サーバーへ平文を送信しない',
+      'ai.b3': '安全なマージ：人との同時編集も壊さず統合、大きな上書きや削除には確認を要求',
+      'ai.docs': 'MCP 連携ガイドを見る →',
+      'ai.codeTitle': '許可したワークスペースだけを AI ツールへ接続する例',
+      'security.eyebrow': 'セキュリティ',
+      'security.title': '最新の耐量子暗号で、いまも将来も守り抜く。',
       'security.lead':
-        '暗号化は上位プラン限定機能ではありません。すべてのワークスペース鍵はあなたのデバイス内に留まり、プロトコルは ProVerif で形式検証されています。',
-      'security.s1Title': 'NIST 耐量子暗号プリミティブ',
+        'データは端末を出る前にすべて暗号化されます。現在の盗聴だけでなく、将来の量子計算機による解読リスクにも備えた設計です。',
+      'security.s1Title': '本文もタイトルもサーバーには見えない',
       'security.s1Body':
-        'ML-KEM-1024 鍵カプセル化と ML-DSA-87 署名、AES-256-GCM 認証付き暗号により、将来的な量子計算機による解読リスクにも備えます。',
-      'security.s2Title': 'メタデータまでゼロ知識リレー',
+        'ドキュメント本文・タイトル・フォルダ構造・添付ファイルまで端末側で暗号化。サーバーは暗号化されたデータの保存と中継のみを行います。',
+      'security.s2Title': '耐量子暗号を採用',
       'security.s2Body':
-        '本文だけでなくドキュメント名・フォルダ構造・添付ファイルも端末側で暗号化してから送信。サーバーは平文を一切閲覧できません。',
-      'security.s3Title': '検証済みデバイス登録 & リカバリ鍵',
+        'NIST 標準の耐量子暗号（ML-KEM-1024・ML-DSA-87）と AES-256-GCM を組み合わせ、長期保管する知識資産を保護します。',
+      'security.s3Title': '絵文字確認で端末追加 & リカバリ鍵',
       'security.s3Body':
-        '新しい端末は検証済みの端末間登録で安全に参加。すべての端末を紛失しても、暗号化されたリカバリ鍵からワークスペースを復元できます。',
-      'security.s4Title': '公開仕様と継続的な形式検証',
+        '新しい端末は既存端末との絵文字照合で安全に追加。万が一すべての端末を紛失しても、暗号化されたリカバリ鍵から復元できます。',
+      'security.s4Title': 'オープンソースで検証可能',
       'security.s4Body':
-        'ワークスペース単位の RBAC と鍵階層・ワイヤフォーマットをすべて公開し、CI 上で ProVerif によるモデル検証を実行しています。',
-      'security.specsLabel': 'セキュリティ仕様書:',
-      'clients.eyebrow': 'クライアント',
-      'clients.title': 'ひとつの暗号化ワークスペースを、あらゆる環境で。',
-      'clients.lead':
-        '共通の Rust コアを基盤に、Web・ネイティブデスクトップ・CLI・AI エージェントが同一プロトコルで動作します。',
-      'clients.webBody':
-        'Rust 暗号エンジンと Loro CRDT をブラウザ内 WASM + OPFS で実行。セットアップ不要で PWA インストールにも対応。',
-      'clients.webCta': 'app.refmd.io を開く →',
-      'clients.desktopBody':
-        'GPUI による高速ネイティブクライアント（Linux / macOS / Windows）。公式 WASM プラグインと refmd CLI を同梱。',
-      'clients.desktopCta': 'GitHub Releases から取得 →',
-      'clients.cliBody':
-        'シェルからの自動化や refmd mcp（stdio）による AI エージェント連携に対応。承認したワークスペースの復号鍵だけを安全に渡せます。',
-      'clients.cliCta': 'CLI & MCP ドキュメント →',
-      'selfhost.eyebrow': 'セルフホスト',
-      'selfhost.title': 'ゼロ知識サーバーを数分で自社環境へ。',
-      'selfhost.lead':
-        'Cosign 署名済みの単一コンテナイメージ（linux/amd64・linux/arm64）と PostgreSQL だけで運用できます。',
-      'selfhost.p1': 'Passkey（WebAuthn）・OIDC・GitHub OAuth2・メールコード・パスワード認証に対応',
-      'selfhost.p2': 'DNS または PostgreSQL ディスカバリによるマルチノード Erlang クラスタリング',
-      'selfhost.p3': '暗号化済み添付チャンク向けの S3 互換オブジェクトストレージ対応',
-      'selfhost.opsBtn': '運用ガイドを見る',
+        'Apache-2.0 / MIT のデュアルライセンスで公開。脅威モデルや暗号仕様もドキュメントとして公開しています。',
+      'security.specsLabel': 'セキュリティ詳細ドキュメント:',
+      'download.eyebrow': 'はじめ方',
+      'download.title': 'ブラウザでも、デスクトップでも、自社サーバーでも。',
+      'download.webTitle': 'Web アプリ',
+      'download.webBody':
+        'インストール不要で今すぐブラウザから開始。オフラインでも動作し、PC やスマホへアプリとして追加できます。',
+      'download.webCta': 'app.refmd.io を開く →',
+      'download.desktopTitle': 'デスクトップアプリ & CLI',
+      'download.desktopBody':
+        'Linux / macOS / Windows 向けの高速ネイティブアプリ。公式プラグインと自動化・AI 連携用の refmd CLI を同梱。',
+      'download.desktopCta': 'GitHub Releases から取得 →',
+      'download.selfhostTitle': 'セルフホスト',
+      'download.selfhostBody':
+        'Docker コンテナ 1 つと PostgreSQL だけで自社運用が可能。パスキー・OIDC・GitHub ログイン・S3 保存に対応。',
+      'download.selfhostCta': 'セルフホスト手順を見る →',
       'faq.title': 'よくある質問',
-      'faq.q1': 'RefMD サーバーはドキュメントやタイトルを読めますか？',
+      'faq.q1': 'RefMD サーバーはノートの内容やタイトルを読めますか？',
       'faq.a1':
-        'いいえ。本文だけでなくタイトルやフォルダ構造、添付ファイルも送信前に端末上で ML-KEM-1024・ML-DSA-87・AES-256-GCM により暗号化されます。サーバーは暗号文の保存と中継のみを行います。',
-      'faq.q2': 'すべての端末を紛失した場合はどうなりますか？',
+        'いいえ。本文だけでなくタイトル・フォルダ構造・添付ファイルも送信前に端末上で耐量子エンドツーエンド暗号化されるため、サーバーから中身を読むことはできません。',
+      'faq.q2': 'すべて暗号化されているのに、どうやってリアルタイム共同編集できるのですか？',
       'faq.a2':
-        '初期設定時に発行される暗号化リカバリ鍵を使うことで、すべての登録済み端末を失ってもワークスペースへのアクセスを復元できます。',
-      'faq.q3': 'エンドツーエンド暗号化と MCP サーバーはどう両立していますか？',
+        'ワークスペースの鍵は承認されたメンバーの端末間だけで共有されます。編集内容はリアルタイムに同期され、オフライン編集後も自動でマージされます。サーバーは暗号文の中継のみを行います。',
+      'faq.q3': '暗号化ワークスペースでプラグインを使っても安全ですか？',
       'faq.a3':
-        'refmd mcp はローカルの refmd CLI 上で stdio サーバーとして動作します。エージェントへ復号鍵を渡すワークスペースを明示的に指定できるため、他のプライベート領域は隔離されたままです。',
-      'faq.q4': 'RefMD は無料でオープンソースですか？',
+        'はい。プラグインは隔離されたサンドボックス内で明示的な権限のもと動作するため、キャンバス・データベース・スライド・ジャーナル・Mermaid 図表・Git 連携などを安全に追加できます。',
+      'faq.q4': 'プライベートなノートを見せずに AI 連携できますか？',
       'faq.a4':
-        'はい。Apache-2.0 と MIT のデュアルライセンスで公開しています。ホスト版の app.refmd.io を利用することも、公式コンテナでセルフホストすることもできます。',
+        'はい。制限付きデバイスによるローカル MCP 接続、または専用の AI 用暗号化共有リンクを使い、許可したワークスペースや文書だけを AI へ渡せます。他の領域はロックされたままです。',
       'faq.q5': '以前の RefMD v1 のワークスペースはどこにありますか？',
       'faq.a5':
-        'RefMD v1 のワークスペースは引き続き legacy.refmd.io からアクセスできます。新しい E2EE 対応の RefMD v2 は app.refmd.io で提供しています。',
-      'cta.title': '暗号化されたワークスペースで書き始めよう。',
-      'cta.lead': 'Web アプリなら数秒で開始。ネイティブデスクトップやセルフホストも選べます。',
-      'cta.openWeb': 'Web アプリを開く',
+        '従来の RefMD v1 ワークスペースは引き続き <a href="https://legacy.refmd.io">legacy.refmd.io</a> から利用できます。新しい E2EE 対応のワークスペースは <a href="https://app.refmd.io">app.refmd.io</a> です。',
+      'cta.title': '自分の知識を守りながら、自由に活用しよう。',
+      'cta.lead': 'ブラウザからすぐ無料で開始できます。デスクトップアプリやセルフホストも選べます。',
+      'cta.openWeb': 'ブラウザで始める',
       'cta.download': 'デスクトップ & CLI をダウンロード',
       'legacy.title': 'RefMD v1 をお探しですか？',
       'legacy.body': '従来の RefMD v1 ワークスペースは legacy.refmd.io で引き続きご利用いただけます。',
       'legacy.cta': 'legacy.refmd.io へ移動 →',
-      'footer.tagline': 'エンドツーエンド暗号化・ローカルファーストの Markdown ワークスペース。',
+      'footer.tagline': '耐量子エンドツーエンド暗号化対応の Markdown ワークスペース。',
       'footer.product': 'プロダクト',
       'footer.docs': 'ドキュメント',
       'footer.community': 'コミュニティ',
@@ -183,7 +147,72 @@
     if (key) originals[key] = el.innerHTML;
   });
 
+  const captionMap = {
+    workspace: {
+      en: 'Actual RefMD interface — Live preview, source mode, split view, properties, callouts, and instant offline sync.',
+      ja: translations.ja['gallery.capWorkspace'],
+    },
+    share: {
+      en: 'Actual RefMD share dialog — Encrypted links keep the decryption key in the URL fragment, with role controls, passwords, and Create for AI.',
+      ja: translations.ja['gallery.capShare'],
+    },
+    command: {
+      en: 'Actual RefMD command palette — Jump to notes, search across workspaces, and switch documents without leaving the keyboard.',
+      ja: translations.ja['gallery.capCommand'],
+    },
+  };
+
   let currentLang = 'en';
+  let currentShot = 'workspace';
+  const captionEl = document.getElementById('shot-caption');
+
+  function updateCaption() {
+    if (!captionEl || !captionMap[currentShot]) return;
+    captionEl.textContent = captionMap[currentShot][currentLang] || captionMap[currentShot].en;
+  }
+
+  // Real screenshot tab switcher
+  const shotTabs = document.querySelectorAll('[data-shot]');
+  const shotPanels = {
+    workspace: document.getElementById('shot-workspace'),
+    share: document.getElementById('shot-share'),
+    command: document.getElementById('shot-command'),
+  };
+
+  shotTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-shot');
+      if (!target) return;
+      currentShot = target;
+      shotTabs.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      Object.entries(shotPanels).forEach(([key, panel]) => {
+        if (panel) panel.hidden = key !== target;
+      });
+      updateCaption();
+    });
+  });
+
+  // Copy buttons
+  document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.getAttribute('data-copy-target');
+      const el = id ? document.getElementById(id) : null;
+      if (!el) return;
+      try {
+        await navigator.clipboard.writeText(el.innerText.trim());
+        const prev = btn.textContent;
+        btn.textContent = currentLang === 'ja' ? 'コピー済み' : 'Copied';
+        setTimeout(() => {
+          btn.textContent = prev;
+        }, 1800);
+      } catch (_) {}
+    });
+  });
+
   const langBtn = document.getElementById('lang-toggle');
 
   function applyLang(lang) {
@@ -198,6 +227,7 @@
         el.innerHTML = originals[key];
       }
     });
+    updateCaption();
     if (langBtn) {
       langBtn.textContent = lang === 'ja' ? 'EN' : '日本語';
     }
